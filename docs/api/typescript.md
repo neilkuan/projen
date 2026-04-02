@@ -4,7 +4,9 @@
 
 ### Projenrc <a name="Projenrc" id="projen.typescript.Projenrc"></a>
 
-Sets up a typescript project to use TypeScript for projenrc.
+A projenrc file written in TypeScript.
+
+This component is used within TypeScriptProject.
 
 #### Initializers <a name="Initializers" id="projen.typescript.Projenrc.Initializer"></a>
 
@@ -227,8 +229,6 @@ A projenrc file written in TypeScript.
 
 This component can be instantiated in any type of project
 and has no expectations around the project's main language.
-
-Requires that `npx` is available.
 
 #### Initializers <a name="Initializers" id="projen.typescript.ProjenrcTs.Initializer"></a>
 
@@ -5198,6 +5198,53 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 
 ## Structs <a name="Structs" id="Structs"></a>
 
+### NodeRunnerOptions <a name="NodeRunnerOptions" id="projen.typescript.NodeRunnerOptions"></a>
+
+Options for the native Node.js TypeScript runner.
+
+#### Initializer <a name="Initializer" id="projen.typescript.NodeRunnerOptions.Initializer"></a>
+
+```typescript
+import { typescript } from 'projen'
+
+const nodeRunnerOptions: typescript.NodeRunnerOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.typescript.NodeRunnerOptions.property.stripTypes">stripTypes</a></code> | <code>boolean</code> | Whether to enable `--experimental-strip-types`. |
+| <code><a href="#projen.typescript.NodeRunnerOptions.property.transformTypes">transformTypes</a></code> | <code>boolean</code> | Whether to enable `--experimental-transform-types`. |
+
+---
+
+##### `stripTypes`<sup>Optional</sup> <a name="stripTypes" id="projen.typescript.NodeRunnerOptions.property.stripTypes"></a>
+
+```typescript
+public readonly stripTypes: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Whether to enable `--experimental-strip-types`.
+
+---
+
+##### `transformTypes`<sup>Optional</sup> <a name="transformTypes" id="projen.typescript.NodeRunnerOptions.property.transformTypes"></a>
+
+```typescript
+public readonly transformTypes: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Whether to enable `--experimental-transform-types`.
+
+---
+
 ### ProjenrcOptions <a name="ProjenrcOptions" id="projen.typescript.ProjenrcOptions"></a>
 
 #### Initializer <a name="Initializer" id="projen.typescript.ProjenrcOptions.Initializer"></a>
@@ -5214,6 +5261,7 @@ const projenrcOptions: typescript.ProjenrcOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.typescript.ProjenrcOptions.property.filename">filename</a></code> | <code>string</code> | The name of the projenrc file. |
 | <code><a href="#projen.typescript.ProjenrcOptions.property.projenCodeDir">projenCodeDir</a></code> | <code>string</code> | A directory tree that may contain *.ts files that can be referenced from your projenrc typescript file. |
+| <code><a href="#projen.typescript.ProjenrcOptions.property.runner">runner</a></code> | <code><a href="#projen.typescript.TypeScriptRunner">TypeScriptRunner</a></code> | The runner to use for executing TypeScript files. |
 | <code><a href="#projen.typescript.ProjenrcOptions.property.swc">swc</a></code> | <code>boolean</code> | Whether to use `SWC` for ts-node. |
 
 ---
@@ -5244,7 +5292,22 @@ A directory tree that may contain *.ts files that can be referenced from your pr
 
 ---
 
-##### `swc`<sup>Optional</sup> <a name="swc" id="projen.typescript.ProjenrcOptions.property.swc"></a>
+##### `runner`<sup>Optional</sup> <a name="runner" id="projen.typescript.ProjenrcOptions.property.runner"></a>
+
+```typescript
+public readonly runner: TypeScriptRunner;
+```
+
+- *Type:* <a href="#projen.typescript.TypeScriptRunner">TypeScriptRunner</a>
+- *Default:* TypeScriptRunner.tsNode()
+
+The runner to use for executing TypeScript files.
+
+---
+
+##### ~~`swc`~~<sup>Optional</sup> <a name="swc" id="projen.typescript.ProjenrcOptions.property.swc"></a>
+
+- *Deprecated:* Use `runner: TypeScriptRunner.tsNode({ swc: true })` instead.
 
 ```typescript
 public readonly swc: boolean;
@@ -5273,6 +5336,7 @@ const projenrcTsOptions: typescript.ProjenrcTsOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.typescript.ProjenrcTsOptions.property.filename">filename</a></code> | <code>string</code> | The name of the projenrc file. |
 | <code><a href="#projen.typescript.ProjenrcTsOptions.property.projenCodeDir">projenCodeDir</a></code> | <code>string</code> | A directory tree that may contain *.ts files that can be referenced from your projenrc typescript file. |
+| <code><a href="#projen.typescript.ProjenrcTsOptions.property.runner">runner</a></code> | <code><a href="#projen.typescript.TypeScriptRunner">TypeScriptRunner</a></code> | The runner to use for executing TypeScript files. |
 | <code><a href="#projen.typescript.ProjenrcTsOptions.property.tsconfigFileName">tsconfigFileName</a></code> | <code>string</code> | The name of the tsconfig file that will be used by ts-node when compiling projen source files. |
 
 ---
@@ -5303,6 +5367,19 @@ A directory tree that may contain *.ts files that can be referenced from your pr
 
 ---
 
+##### `runner`<sup>Optional</sup> <a name="runner" id="projen.typescript.ProjenrcTsOptions.property.runner"></a>
+
+```typescript
+public readonly runner: TypeScriptRunner;
+```
+
+- *Type:* <a href="#projen.typescript.TypeScriptRunner">TypeScriptRunner</a>
+- *Default:* TypeScriptRunner.tsNode()
+
+The runner to use for executing TypeScript files.
+
+---
+
 ##### `tsconfigFileName`<sup>Optional</sup> <a name="tsconfigFileName" id="projen.typescript.ProjenrcTsOptions.property.tsconfigFileName"></a>
 
 ```typescript
@@ -5313,6 +5390,51 @@ public readonly tsconfigFileName: string;
 - *Default:* "tsconfig.projen.json"
 
 The name of the tsconfig file that will be used by ts-node when compiling projen source files.
+
+---
+
+### RunCommandOptions <a name="RunCommandOptions" id="projen.typescript.RunCommandOptions"></a>
+
+Options for generating the run command.
+
+#### Initializer <a name="Initializer" id="projen.typescript.RunCommandOptions.Initializer"></a>
+
+```typescript
+import { typescript } from 'projen'
+
+const runCommandOptions: typescript.RunCommandOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.typescript.RunCommandOptions.property.rcFile">rcFile</a></code> | <code>string</code> | The projenrc file path. |
+| <code><a href="#projen.typescript.RunCommandOptions.property.tsconfigFile">tsconfigFile</a></code> | <code>string</code> | The tsconfig file path. |
+
+---
+
+##### `rcFile`<sup>Required</sup> <a name="rcFile" id="projen.typescript.RunCommandOptions.property.rcFile"></a>
+
+```typescript
+public readonly rcFile: string;
+```
+
+- *Type:* string
+
+The projenrc file path.
+
+---
+
+##### `tsconfigFile`<sup>Required</sup> <a name="tsconfigFile" id="projen.typescript.RunCommandOptions.property.tsconfigFile"></a>
+
+```typescript
+public readonly tsconfigFile: string;
+```
+
+- *Type:* string
+
+The tsconfig file path.
 
 ---
 
@@ -5494,6 +5616,72 @@ public readonly useESM: boolean;
 - *Default:* auto
 
 Enable ESM support.
+
+---
+
+### TsNodeRunnerOptions <a name="TsNodeRunnerOptions" id="projen.typescript.TsNodeRunnerOptions"></a>
+
+Options for the ts-node runner.
+
+#### Initializer <a name="Initializer" id="projen.typescript.TsNodeRunnerOptions.Initializer"></a>
+
+```typescript
+import { typescript } from 'projen'
+
+const tsNodeRunnerOptions: typescript.TsNodeRunnerOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.typescript.TsNodeRunnerOptions.property.swc">swc</a></code> | <code>boolean</code> | Whether to use SWC for transpilation. |
+
+---
+
+##### `swc`<sup>Optional</sup> <a name="swc" id="projen.typescript.TsNodeRunnerOptions.property.swc"></a>
+
+```typescript
+public readonly swc: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Whether to use SWC for transpilation.
+
+---
+
+### TsxRunnerOptions <a name="TsxRunnerOptions" id="projen.typescript.TsxRunnerOptions"></a>
+
+Options for the tsx runner.
+
+#### Initializer <a name="Initializer" id="projen.typescript.TsxRunnerOptions.Initializer"></a>
+
+```typescript
+import { typescript } from 'projen'
+
+const tsxRunnerOptions: typescript.TsxRunnerOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.typescript.TsxRunnerOptions.property.typeCheck">typeCheck</a></code> | <code>boolean</code> | Whether to run `tsc --noEmit` before executing the projenrc file. |
+
+---
+
+##### `typeCheck`<sup>Optional</sup> <a name="typeCheck" id="projen.typescript.TsxRunnerOptions.property.typeCheck"></a>
+
+```typescript
+public readonly typeCheck: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Whether to run `tsc --noEmit` before executing the projenrc file.
 
 ---
 
@@ -10972,6 +11160,111 @@ new typescript.TypedocDocgen(project: TypeScriptProject)
 
 
 
+
+
+### TypeScriptRunner <a name="TypeScriptRunner" id="projen.typescript.TypeScriptRunner"></a>
+
+The runner used to execute TypeScript projenrc files.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.typescript.TypeScriptRunner.runCommands">runCommands</a></code> | Returns the commands to execute the given projenrc file. |
+
+---
+
+##### `runCommands` <a name="runCommands" id="projen.typescript.TypeScriptRunner.runCommands"></a>
+
+```typescript
+public runCommands(opts: RunCommandOptions): string[]
+```
+
+Returns the commands to execute the given projenrc file.
+
+###### `opts`<sup>Required</sup> <a name="opts" id="projen.typescript.TypeScriptRunner.runCommands.parameter.opts"></a>
+
+- *Type:* <a href="#projen.typescript.RunCommandOptions">RunCommandOptions</a>
+
+---
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.typescript.TypeScriptRunner.node">node</a></code> | Use the native Node.js TypeScript support. Requires Node.js 22.6.0 or later. |
+| <code><a href="#projen.typescript.TypeScriptRunner.tsNode">tsNode</a></code> | Use ts-node to execute TypeScript files. |
+| <code><a href="#projen.typescript.TypeScriptRunner.tsx">tsx</a></code> | Use tsx to execute TypeScript files. |
+
+---
+
+##### `node` <a name="node" id="projen.typescript.TypeScriptRunner.node"></a>
+
+```typescript
+import { typescript } from 'projen'
+
+typescript.TypeScriptRunner.node(options?: NodeRunnerOptions)
+```
+
+Use the native Node.js TypeScript support. Requires Node.js 22.6.0 or later.
+
+###### `options`<sup>Optional</sup> <a name="options" id="projen.typescript.TypeScriptRunner.node.parameter.options"></a>
+
+- *Type:* <a href="#projen.typescript.NodeRunnerOptions">NodeRunnerOptions</a>
+
+---
+
+##### `tsNode` <a name="tsNode" id="projen.typescript.TypeScriptRunner.tsNode"></a>
+
+```typescript
+import { typescript } from 'projen'
+
+typescript.TypeScriptRunner.tsNode(options?: TsNodeRunnerOptions)
+```
+
+Use ts-node to execute TypeScript files.
+
+###### `options`<sup>Optional</sup> <a name="options" id="projen.typescript.TypeScriptRunner.tsNode.parameter.options"></a>
+
+- *Type:* <a href="#projen.typescript.TsNodeRunnerOptions">TsNodeRunnerOptions</a>
+
+---
+
+##### `tsx` <a name="tsx" id="projen.typescript.TypeScriptRunner.tsx"></a>
+
+```typescript
+import { typescript } from 'projen'
+
+typescript.TypeScriptRunner.tsx(options?: TsxRunnerOptions)
+```
+
+Use tsx to execute TypeScript files.
+
+###### `options`<sup>Optional</sup> <a name="options" id="projen.typescript.TypeScriptRunner.tsx.parameter.options"></a>
+
+- *Type:* <a href="#projen.typescript.TsxRunnerOptions">TsxRunnerOptions</a>
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.typescript.TypeScriptRunner.property.devDeps">devDeps</a></code> | <code>string[]</code> | The dev dependencies required by this runner. |
+
+---
+
+##### `devDeps`<sup>Required</sup> <a name="devDeps" id="projen.typescript.TypeScriptRunner.property.devDeps"></a>
+
+```typescript
+public readonly devDeps: string[];
+```
+
+- *Type:* string[]
+
+The dev dependencies required by this runner.
+
+---
 
 
 

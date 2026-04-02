@@ -32,7 +32,8 @@
       "parse-conflict-json",
       "semver",
       "yargs"
-    ]
+    ],
+    "skipLibCheck": true
   },
   "include": [
     "src/**/*.ts",

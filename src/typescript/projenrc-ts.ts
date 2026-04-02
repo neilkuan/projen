@@ -2,8 +2,9 @@ import { existsSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import { TypescriptConfig } from "../javascript";
 import { renderJavaScriptOptions } from "../javascript/render-options";
-import { Project } from "../project";
+import type { Project } from "../project";
 import { ProjenrcFile } from "../projenrc";
+import { TypeScriptRunner } from "./typescript-runner";
 
 export interface ProjenrcTsOptions {
   /**
@@ -27,6 +28,13 @@ export interface ProjenrcTsOptions {
    * @default "tsconfig.projen.json"
    */
   readonly tsconfigFileName?: string;
+
+  /**
+   * The runner to use for executing TypeScript files.
+   *
+   * @default TypeScriptRunner.tsNode()
+   */
+  readonly runner?: TypeScriptRunner;
 }
 
 const DEFAULT_FILENAME = ".projenrc.ts";
@@ -36,8 +44,6 @@ const DEFAULT_FILENAME = ".projenrc.ts";
  *
  * This component can be instantiated in any type of project
  * and has no expectations around the project's main language.
- *
- * Requires that `npx` is available.
  */
 export class ProjenrcTs extends ProjenrcFile {
   /**
@@ -50,6 +56,8 @@ export class ProjenrcTs extends ProjenrcFile {
   constructor(project: Project, options: ProjenrcTsOptions = {}) {
     super(project);
 
+    const runner = options.runner ?? TypeScriptRunner.tsNode();
+
     this.filePath = options.filename ?? DEFAULT_FILENAME;
     this._projenCodeDir = options.projenCodeDir ?? "projenrc";
 
@@ -61,10 +69,17 @@ export class ProjenrcTs extends ProjenrcFile {
       compilerOptions: {},
     });
 
-    // Use npx since project's deps manager is not guaranteed to be JS-based
-    project.defaultTask?.exec(
-      `npx -y ts-node --project ${this.tsconfig.fileName} ${this.filePath}`,
-    );
+    // Execute the projenrc file using the selected runner.
+    // Use npx since project's deps manager is not guaranteed to be JS-based.
+    const commands = runner.runCommands({
+      tsconfigFile: this.tsconfig.fileName,
+      rcFile: this.filePath,
+    });
+    for (const command of commands) {
+      project.defaultTask?.exec(
+        runner.devDeps.length > 0 ? `npx -y ${command}` : command,
+      );
+    }
 
     this.generateProjenrc();
   }
